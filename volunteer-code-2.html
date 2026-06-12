@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кодекс волонтёра | 16 Days of Activism</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --violet: #4A1B6D;
+    --violet-mid: #6B2FA0;
+    --violet-light: #9B59B6;
+    --orange: #E8651A;
+    --orange-light: #F4894A;
+    --lavender: #F2EEF8;
+    --lavender-mid: #E3D9F0;
+    --white: #FFFFFF;
+    --text: #1A1020;
+    --text-soft: #5A4D6A;
+    --border: #D0BFE8;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--lavender);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* Hero banner */
+  .hero {
+    background: linear-gradient(135deg, var(--violet) 0%, var(--violet-mid) 60%, #8B3AB5 100%);
+    color: white;
+    padding: 48px 24px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(232,101,26,0.15);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 250px; height: 250px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+    pointer-events: none;
+  }
+
+  .un-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .un-badge span { font-size: 18px; }
+
+  .hero-days {
+    font-size: clamp(52px, 12vw, 96px);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    color: var(--orange-light);
+    display: block;
+  }
+
+  .hero-title {
+    font-size: clamp(18px, 4vw, 28px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-top: 8px;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-sub {
+    font-size: 14px;
+    font-weight: 400;
+    opacity: 0.75;
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .orange-line {
+    width: 48px;
+    height: 4px;
+    background: var(--orange);
+    border-radius: 2px;
+    margin: 20px auto 0;
+  }
+
+  /* Main container */
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 16px 60px;
+  }
+
+  /* Intro card */
+  .intro-card {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-top: -24px;
+    box-shadow: 0 4px 24px rgba(74,27,109,0.10);
+    border-left: 4px solid var(--orange);
+    position: relative;
+    z-index: 1;
+  }
+
+  .intro-card p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-soft);
+  }
+
+  .intro-card strong { color: var(--violet); font-weight: 700; }
+
+  /* Section header */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 36px 0 16px;
+  }
+
+  .section-label .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--orange);
+    flex-shrink: 0;
+  }
+
+  .section-label h2 {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+  }
+
+  /* Code card */
+  .code-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(74,27,109,0.08);
+  }
+
+  .code-card-header {
+    background: linear-gradient(90deg, var(--violet) 0%, var(--violet-mid) 100%);
+    color: white;
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .code-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .code-card-header h2 {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .code-card-header p {
+    font-size: 12px;
+    opacity: 0.7;
+    margin-top: 2px;
+  }
+
+  .code-body {
+    padding: 8px 0;
+  }
+
+  /* Principle items */
+  .principle {
+    display: flex;
+    gap: 16px;
+    padding: 20px 28px;
+    border-bottom: 1px solid var(--lavender-mid);
+    transition: background 0.2s;
+  }
+
+  .principle:last-child { border-bottom: none; }
+  .principle:hover { background: var(--lavender); }
+
+  .principle-num {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: var(--lavender);
+    color: var(--violet-mid);
+    font-size: 13px;
+    font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .principle-content h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--violet);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  .principle-content p {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--text-soft);
+  }
+
+  /* Commitments */
+  .commit-card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px 28px;
+    box-shadow: 0 2px 16px rgba(74,27,109,0.08);
+  }
+
+  .commit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--lavender-mid);
+    cursor: pointer;
+  }
+
+  .commit-item:last-child { border-bottom: none; }
+
+  .commit-item input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 22px; height: 22px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s;
+    background: white;
+  }
+
+  .commit-item input[type="checkbox"]:checked {
+    background: var(--violet);
+    border-color: var(--violet);
+  }
+
+  .commit-item input[type="checkbox"]:checked::after {
+    content: '';
+    position: absolute;
+    top: 3px; left: 6px;
+    width: 6px; height: 10px;
+    border: 2px solid white;
+    border-top: none;
+    border-left: none;
+    transform: rotate(45deg);
+  }
+
+  .commit-item label {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-soft);
+    cursor: pointer;
+  }
+
+  .commit-item label strong { color: var(--text); font-weight: 600; }
+
+  /* Form */
+  .form-card {
+    background: white;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 2px 16px rgba(74,27,109,0.08);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } }
+
+  .field {
+    margin-bottom: 16px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin-bottom: 6px;
+  }
+
+  .field input, .field select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: white;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+  }
+
+  .field input:focus, .field select:focus {
+    border-color: var(--violet-mid);
+    box-shadow: 0 0 0 3px rgba(107,47,160,0.12);
+  }
+
+  .field select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235A4D6A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+  }
+
+  /* Signature area */
+  .sig-block {
+    margin-top: 8px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .sig-hint {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    font-size: 13px;
+    color: var(--border);
+    pointer-events: none;
+    transition: opacity 0.3s;
+    font-style: italic;
+    white-space: nowrap;
+  }
+
+  canvas#sigCanvas {
+    display: block;
+    width: 100%;
+    height: 120px;
+    cursor: crosshair;
+    touch-action: none;
+  }
+
+  .sig-clear {
+    position: absolute;
+    top: 8px; right: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-soft);
+    background: var(--lavender);
+    border: none;
+    border-radius: 6px;
+    padding: 4px 10px;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+  }
+
+  .sig-clear:hover { background: var(--lavender-mid); }
+
+  /* Submit button */
+  .submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--orange) 0%, var(--orange-light) 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    letter-spacing: -0.01em;
+    transition: opacity 0.2s, transform 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .submit-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none !important;
+  }
+
+  .submit-btn:not(:disabled):hover { opacity: 0.92; transform: translateY(-1px); }
+  .submit-btn:not(:disabled):active { transform: translateY(0); }
+
+  /* Progress indicator */
+  .progress-bar {
+    background: var(--lavender-mid);
+    border-radius: 100px;
+    height: 6px;
+    margin: 20px 0 4px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--violet), var(--orange));
+    border-radius: 100px;
+    transition: width 0.4s cubic-bezier(.4,0,.2,1);
+    width: 0%;
+  }
+
+  .progress-label {
+    font-size: 12px;
+    color: var(--text-soft);
+    font-weight: 500;
+    text-align: right;
+    margin-bottom: 20px;
+  }
+
+  /* Success screen */
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 40px 24px;
+  }
+
+  .stamp {
+    width: 120px; height: 120px;
+    border: 4px solid var(--violet);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    transform: rotate(-10deg) scale(0);
+    transition: transform 0.5s cubic-bezier(.34,1.56,.64,1);
+    color: var(--violet);
+    gap: 2px;
+  }
+
+  .stamp.show { transform: rotate(-10deg) scale(1); }
+
+  .stamp-icon { font-size: 36px; line-height: 1; }
+  .stamp-text { font-size: 9px; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; }
+
+  .success-screen h2 {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--violet);
+    margin-bottom: 10px;
+  }
+
+  .success-screen p {
+    font-size: 15px;
+    color: var(--text-soft);
+    max-width: 400px;
+    margin: 0 auto 20px;
+    line-height: 1.6;
+  }
+
+  .cert-preview {
+    background: linear-gradient(135deg, var(--lavender) 0%, #F8F3FF 100%);
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 24px 0 0;
+    text-align: left;
+  }
+
+  .cert-preview .cert-row {
+    font-size: 13px;
+    color: var(--text-soft);
+    margin-bottom: 6px;
+    display: flex;
+    gap: 8px;
+  }
+
+  .cert-preview .cert-row strong {
+    color: var(--violet);
+    font-weight: 700;
+    min-width: 80px;
+  }
+
+  /* Divider */
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--lavender-mid);
+    margin: 24px 0;
+  }
+
+  /* Tooltip on disabled */
+  .submit-wrap {
+    position: relative;
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 36px 16px 48px; }
+    .code-card-header, .commit-card, .form-card { padding: 20px 18px; }
+    .principle { padding: 16px 18px; }
+    .intro-card { padding: 22px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="un-badge"><span>🇺🇳</span> UN Women Kazakhstan</div>
+  <span class="hero-days">16</span>
+  <h1 class="hero-title">Days of Activism Against<br>Gender-Based Violence</h1>
+  <p class="hero-sub">Подписывая этот кодекс, ты принимаешь на себя обязательства волонтёра международной кампании</p>
+  <div class="orange-line"></div>
+</div>
+
+<!-- Main -->
+<div class="container">
+
+  <!-- Intro -->
+  <div class="intro-card">
+    <p>Добро пожаловать в команду! Прежде чем приступить к работе, пожалуйста, внимательно ознакомься с <strong>Кодексом волонтёра</strong>. Он определяет ценности и правила поведения, которые мы разделяем как участники международной инициативы при поддержке <strong>UN Women</strong>.</p>
+  </div>
+
+  <!-- Code of Conduct -->
+  <div class="section-label">
+    <div class="dot"></div>
+    <h2>Кодекс волонтёра</h2>
+  </div>
+
+  <div class="code-card">
+    <div class="code-card-header">
+      <div class="code-icon">📋</div>
+      <div>
+        <h2>Кодекс поведения волонтёра</h2>
+        <p>Volunteer Code of Conduct · 16 Days Campaign 2025</p>
+      </div>
+    </div>
+
+    <div class="code-body">
+
+      <div class="principle">
+        <div class="principle-num">1</div>
+        <div class="principle-content">
+          <h3>Уважение и достоинство</h3>
+          <p>Я взаимодействую с коллегами, участниками событий и целевой аудиторией с уважением, без дискриминации по полу, национальности, возрасту, религии, сексуальной ориентации или иным признакам.</p>
+        </div>
+      </div>
+
+      <div class="principle">
+        <div class="principle-num">2</div>
+        <div class="principle-content">
+          <h3>Нулевая терпимость к насилию</h3>
+          <p>Я не допускаю никаких форм гендерно-основанного насилия, харассмента или сексуализированного поведения — ни в онлайн-, ни в офлайн-среде. Любые подобные случаи я обязуюсь немедленно сообщать координаторам.</p>
+        </div>
+      </div>
+
+      <div class="principle">
+        <div class="principle-num">3</div>
+        <div class="principle-content">
+          <h3>Конфиденциальность</h3>
+          <p>Я обязуюсь сохранять в тайне персональные данные участников, бенефициаров и коллег, а также внутренние материалы кампании, если они не предназначены для публичного распространения.</p>
+        </div>
+      </div>
+
+      <div class="principle">
+        <div class="principle-num">4</div>
+        <div class="principle-content">
+          <h3>Ответственность и надёжность</h3>
+          <p>Я выполняю взятые на себя задачи качественно и в срок. Если обстоятельства меняются, я своевременно предупреждаю команду и ищу решение вместе с координаторами.</p>
+        </div>
+      </div>
+
+      <div class="principle">
+        <div class="principle-num">5</div>
+        <div class="principle-content">
+          <h3>Добросовестность в коммуникациях</h3>
+          <p>Я распространяю только проверенную информацию от имени кампании. Публикуя контент, связанный с кампанией, я согласовываю его с командой и придерживаюсь официальных коммуникационных правил UN Women.</p>
+        </div>
+      </div>
+
+      <div class="principle">
+        <div class="principle-num">6</div>
+        <div class="principle-content">
+          <h3>Безопасность прежде всего</h3>
+          <p>Участвуя в офлайн-мероприятиях, я соблюдаю все меры безопасности и следую инструкциям организаторов. При работе с уязвимыми группами населения я руководствуюсь принципом «не навреди».</p>
+        </div>
+      </div>
+
+      <div class="principle">
+        <div class="principle-num">7</div>
+        <div class="principle-content">
+          <h3>Политическая нейтральность</h3>
+          <p>В рамках своей волонтёрской деятельности я представляю цели кампании, а не личные политические взгляды. Я воздерживаюсь от высказываний, которые могут скомпрометировать репутацию UN Women Kazakhstan.</p>
+        </div>
+      </div>
+
+      <div class="principle">
+        <div class="principle-num">8</div>
+        <div class="principle-content">
+          <h3>Готовность учиться</h3>
+          <p>Я открыт к обучению, конструктивной обратной связи и готов развивать навыки, необходимые для выполнения задач кампании. Я понимаю, что профессиональный рост — часть волонтёрского опыта.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Commitments -->
+  <div class="section-label">
+    <div class="dot"></div>
+    <h2>Подтверждение обязательств</h2>
+  </div>
+
+  <div class="commit-card">
+    <div class="commit-item" onclick="toggleCheck(this)">
+      <input type="checkbox" id="c1">
+      <label for="c1">Я <strong>ознакомился(-лась)</strong> с Кодексом волонтёра и полностью понимаю его содержание.</label>
+    </div>
+    <div class="commit-item" onclick="toggleCheck(this)">
+      <input type="checkbox" id="c2">
+      <label for="c2">Я <strong>обязуюсь соблюдать</strong> все принципы Кодекса в течение всего периода участия в кампании (июль – декабрь 2025).</label>
+    </div>
+    <div class="commit-item" onclick="toggleCheck(this)">
+      <input type="checkbox" id="c3">
+      <label for="c3">Я понимаю, что нарушение Кодекса может привести к <strong>отстранению от участия</strong> в кампании.</label>
+    </div>
+    <div class="commit-item" onclick="toggleCheck(this)">
+      <input type="checkbox" id="c4">
+      <label for="c4">Я даю согласие на <strong>обработку персональных данных</strong> (имя, email, направление) в рамках организации волонтёрской деятельности UN Women Kazakhstan.</label>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-label" id="progressLabel">0 из 4 подтверждено</div>
+  </div>
+
+  <!-- Form -->
+  <div class="section-label">
+    <div class="dot"></div>
+    <h2>Ваши данные</h2>
+  </div>
+
+  <div class="form-card" id="mainForm">
+    <div class="form-row">
+      <div class="field">
+        <label>Имя *</label>
+        <input type="text" id="fname" placeholder="Айгерим" autocomplete="given-name">
+      </div>
+      <div class="field">
+        <label>Фамилия *</label>
+        <input type="text" id="lname" placeholder="Сейткали" autocomplete="family-name">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Email *</label>
+      <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <label>Направление *</label>
+        <select id="direction">
+          <option value="">Выберите направление</option>
+          <option value="Медиа">📡 Медиа</option>
+          <option value="Контент">✍️ Контент</option>
+          <option value="Ивенты">🎪 Ивенты</option>
+          <option value="Навигация">🗺️ Навигация</option>
+          <option value="Дизайн">🎨 Дизайн</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Страна</label>
+        <input type="text" id="country" placeholder="Казахстан" autocomplete="country-name">
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="field">
+      <label>Личная подпись *</label>
+      <div class="sig-block">
+        <canvas id="sigCanvas" width="660" height="120"></canvas>
+        <div class="sig-hint" id="sigHint">Нарисуйте подпись здесь</div>
+        <button class="sig-clear" onclick="clearSig()">Очистить</button>
+      </div>
+    </div>
+
+    <div class="submit-wrap">
+      <button class="submit-btn" id="submitBtn" disabled onclick="handleSubmit()">
+        ✍️ Подписать кодекс
+      </button>
+    </div>
+  </div>
+
+  <!-- Success -->
+  <div class="success-screen" id="successScreen">
+    <div class="stamp" id="stamp">
+      <div class="stamp-icon">✓</div>
+      <div class="stamp-text">Подписано</div>
+    </div>
+    <h2>Добро пожаловать в команду!</h2>
+    <p>Ты официально стал(а) волонтёром кампании <strong>16 Days of Activism</strong> при поддержке UN Women Kazakhstan. Координаторы свяжутся с тобой по email.</p>
+
+    <div class="cert-preview" id="certPreview">
+      <div class="cert-row"><strong>Имя:</strong> <span id="certName">—</span></div>
+      <div class="cert-row"><strong>Email:</strong> <span id="certEmail">—</span></div>
+      <div class="cert-row"><strong>Направление:</strong> <span id="certDir">—</span></div>
+      <div class="cert-row"><strong>Дата:</strong> <span id="certDate">—</span></div>
+      <div class="cert-row"><strong>Кампания:</strong> 16 Days of Activism · UN Women Kazakhstan · 2025</div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+// --- Checkboxes & Progress ---
+function toggleCheck(item) {
+  const cb = item.querySelector('input[type="checkbox"]');
+  cb.checked = !cb.checked;
+  updateProgress();
+  validateForm();
+}
+
+function updateProgress() {
+  const boxes = document.querySelectorAll('.commit-item input[type="checkbox"]');
+  const checked = [...boxes].filter(b => b.checked).length;
+  const pct = (checked / boxes.length) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `${checked} из ${boxes.length} подтверждено`;
+}
+
+// --- Signature canvas ---
+const canvas = document.getElementById('sigCanvas');
+const ctx = canvas.getContext('2d');
+let drawing = false;
+let hasSig = false;
+
+function resizeCanvas() {
+  const rect = canvas.parentElement.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = rect.width * dpr;
+  canvas.height = 120 * dpr;
+  canvas.style.width = rect.width + 'px';
+  canvas.style.height = '120px';
+  ctx.scale(dpr, dpr);
+  ctx.strokeStyle = '#4A1B6D';
+  ctx.lineWidth = 2.2;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+}
+
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+function getPos(e) {
+  const rect = canvas.getBoundingClientRect();
+  const touch = e.touches ? e.touches[0] : e;
+  return { x: touch.clientX - rect.left, y: touch.clientY - rect.top };
+}
+
+canvas.addEventListener('mousedown', e => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+canvas.addEventListener('mousemove', e => { if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); markSig(); });
+canvas.addEventListener('mouseup', () => { drawing = false; });
+canvas.addEventListener('touchstart', e => { e.preventDefault(); drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+canvas.addEventListener('touchmove', e => { e.preventDefault(); if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); markSig(); });
+canvas.addEventListener('touchend', () => { drawing = false; });
+
+function markSig() {
+  if (!hasSig) {
+    hasSig = true;
+    document.getElementById('sigHint').style.opacity = '0';
+    validateForm();
+  }
+}
+
+function clearSig() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  hasSig = false;
+  document.getElementById('sigHint').style.opacity = '1';
+  validateForm();
+}
+
+// --- Validation ---
+function validateForm() {
+  const boxes = document.querySelectorAll('.commit-item input[type="checkbox"]');
+  const allChecked = [...boxes].every(b => b.checked);
+  const fname = document.getElementById('fname').value.trim();
+  const lname = document.getElementById('lname').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const dir = document.getElementById('direction').value;
+  const valid = allChecked && fname && lname && email && dir && hasSig;
+  document.getElementById('submitBtn').disabled = !valid;
+}
+
+['fname','lname','email','direction'].forEach(id => {
+  document.getElementById(id).addEventListener('input', validateForm);
+});
+
+// --- Submit ---
+async function handleSubmit() {
+  const fname = document.getElementById('fname').value.trim();
+  const lname = document.getElementById('lname').value.trim();
+  const name = fname + ' ' + lname;
+  const email = document.getElementById('email').value.trim();
+  const dir = document.getElementById('direction').value;
+  const country = document.getElementById('country').value.trim();
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Отправляем...';
+
+  try {
+    const res = await fetch('https://formspree.io/f/xnjygebr', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ name, email, direction: dir, country, date: dateStr, campaign: '16 Days of Activism · UN Women Kazakhstan · 2025' })
+    });
+
+    if (!res.ok) throw new Error('Network error');
+
+    document.getElementById('certName').textContent = name;
+    document.getElementById('certEmail').textContent = email;
+    document.getElementById('certDir').textContent = dir;
+    document.getElementById('certDate').textContent = dateStr;
+
+    document.getElementById('mainForm').style.display = 'none';
+    document.querySelector('.commit-card').style.display = 'none';
+    document.querySelectorAll('.section-label').forEach(el => el.style.display = 'none');
+
+    const ss = document.getElementById('successScreen');
+    ss.style.display = 'block';
+    setTimeout(() => document.getElementById('stamp').classList.add('show'), 100);
+
+  } catch (err) {
+    btn.disabled = false;
+    btn.innerHTML = '✍️ Подписать кодекс';
+    alert('Ошибка отправки. Проверьте интернет-соединение и попробуйте снова.');
+  }
+}
+</script>
+</body>
+</html>
